@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - cursor/investment-comparison-projections-1e3a
   workflow_dispatch:
 
 permissions:
@@ -18,6 +17,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
